@@ -27,12 +27,12 @@ int main(int argc, char *argv[]) {
     ++freq[v];
 
   using NumFreq = std::pair<int64_t, int64_t>;
-  std::priority_queue<NumFreq, std::vector<NumFreq>, std::greater<>> pq;
+  std::priority_queue<NumFreq> pq;
 
   for (const auto &[num, f] : freq) {
     if (pq.size() < 3) {
       pq.emplace(NumFreq{f, num});
-    } else if (pq.top().first < f) {
+    } else if (pq.top().first > f) {
       pq.pop();
       pq.push(NumFreq{f, num});
     }
